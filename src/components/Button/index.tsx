@@ -13,7 +13,7 @@ interface ButtonProps {
   onPress?: () => void;
   disabled?: boolean;
   loading?: boolean;
-  style: StyleProp<ViewStyle>;
+  style?: StyleProp<ViewStyle>;
 }
 
 const Button = ({ title, onPress, disabled, loading, style }: ButtonProps) => {

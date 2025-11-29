@@ -3,7 +3,8 @@ import { AuthContext } from "../contexts/authContext";
 import { UsersContext } from "../contexts/usersContext";
 
 export function useAuth() {
-  const { token, isLoading, signIn, signOut } = React.useContext(AuthContext);
+  const { token, isLoading, signIn, signOut, user } =
+    React.useContext(AuthContext);
   const { users } = useContext(UsersContext);
 
   const login = async (email: string, password: string) => {
@@ -22,11 +23,15 @@ export function useAuth() {
     }
   };
 
+  const logout = () => {
+    signOut();
+  };
+
   return {
     token,
     isLoading,
-    signIn,
-    signOut,
+    user,
     login,
+    logout,
   };
 }
