@@ -1,9 +1,13 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { StyleSheet, TouchableOpacity } from "react-native";
 
-export const FloatButton = () => {
+interface FloatButtonProps {
+  onPress?: () => void;
+}
+
+export const FloatButton = ({ onPress }: FloatButtonProps) => {
   return (
-    <TouchableOpacity style={styles.container}>
+    <TouchableOpacity style={styles.container} onPress={onPress}>
       <MaterialCommunityIcons name="plus" size={24} color="#fff" />
     </TouchableOpacity>
   );
