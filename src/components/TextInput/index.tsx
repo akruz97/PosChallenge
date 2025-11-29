@@ -11,9 +11,11 @@ const CustomTextInput: React.FC<InputProps> = ({
   placeholder,
   onChangeText,
   value,
+  ...rest
 }) => {
   return (
     <TextInput
+      {...rest}
       placeholder={placeholder}
       onChangeText={onChangeText}
       value={value}

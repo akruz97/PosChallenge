@@ -1,4 +1,6 @@
 import { AuthProvider } from "@/src/contexts/authContext";
+import { CompaniesProvider } from "@/src/contexts/companyContext";
+import { UsersProvider } from "@/src/contexts/usersContext";
 import { useAuth } from "@/src/hooks/useAuth";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
@@ -22,9 +24,10 @@ const AppContent = () => {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <Stack>
+      <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={token != null}>
           <Stack.Screen name="(main)/(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="new-user" options={{ headerShown: false }} />
         </Stack.Protected>
         <Stack.Protected guard={token == null}>
           <Stack.Screen name="sign-in" options={{ headerShown: false }} />
@@ -37,7 +40,11 @@ const AppContent = () => {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <AppContent />
+      <UsersProvider>
+        <CompaniesProvider>
+          <AppContent />
+        </CompaniesProvider>
+      </UsersProvider>
     </AuthProvider>
   );
 }

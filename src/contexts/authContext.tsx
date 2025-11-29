@@ -1,10 +1,10 @@
 import { router } from "expo-router";
-import React from "react";
+import React, { useContext } from "react";
 import { User } from "../interfaces";
-import { loginService } from "../services/auth";
+import { UsersContext } from "./usersContext";
 
 export const AuthContext = React.createContext<{
-  signIn: (email: string, password: string) => void;
+  signIn: (user: User, token: string) => void;
   signOut: () => void;
   token: string | null;
   user: User | null;
@@ -17,12 +17,8 @@ export const AuthContext = React.createContext<{
   isLoading: false,
 });
 
-// Este hook permite acceder a la sesión desde cualquier componente
-
 export function AuthProvider(props: React.PropsWithChildren) {
-  // Aquí iría tu lógica real de SecureStore / AsyncStorage
-  //   const [[isLoading, session], setSession] = React.useState<[boolean, string | null]>([true, null]);
-
+  const { users } = useContext(UsersContext);
   const [user, setUser] = React.useState<User | null>(null);
   const [token, setToken] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
@@ -31,30 +27,22 @@ export function AuthProvider(props: React.PropsWithChildren) {
     // Simular carga de token almacenado
     setTimeout(() => {
       setIsLoading(false);
-      //   setToken("nuevo-token");
-      //  setSession([false, null]); // Cambia null por "token" para probar logueado
     }, 1000);
   }, []);
 
   return (
     <AuthContext.Provider
       value={{
-        signIn: async (email: string, password: string) => {
+        signIn: async (user: User, token: string) => {
           setIsLoading(true);
-          const data = await loginService(email, password);
-          if (data) {
-            const { user, token } = data;
-            console.log("Login exitoso:", JSON.stringify(data));
-            setTimeout(() => {
-              setUser(user);
-              setToken(token);
-              setIsLoading(false);
-              router.replace("/(main)/(tabs)");
-            }, 2000);
-            return;
-          }
-          //   setToken("nuevo-token");
-          //   setIsLoading(false);
+          console.log("Login exitoso:", JSON.stringify(user));
+          setTimeout(() => {
+            setUser(user);
+            setToken("nuevo-token");
+            setIsLoading(false);
+            router.replace("/(main)/(tabs)");
+          }, 2000);
+          return;
         },
         signOut: () => {
           setUser(null);

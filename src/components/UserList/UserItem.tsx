@@ -6,7 +6,7 @@ const UserItem = ({ user }: { user: User }) => {
     <TouchableOpacity style={styles.container}>
       <Text>Nombre: {user.name}</Text>
       <Text>Email: {user.email}</Text>
-      <Text>Rol: {user.rolId}</Text>
+      <Text>Rol: {user.roleId}</Text>
     </TouchableOpacity>
   );
 };

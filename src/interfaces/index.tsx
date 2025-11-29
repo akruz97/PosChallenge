@@ -1,5 +1,5 @@
 export interface Company {
-  id: string;
+  id: number;
   name: string;
   ruc: string;
   address?: string;
@@ -8,11 +8,11 @@ export interface Company {
 }
 
 export interface User {
-  id: string;
+  id: number;
   name: string;
   email: string;
   password: string;
-  rolId: number;
+  roleId: number;
 }
 
 export enum RoleType {
@@ -25,7 +25,7 @@ type RoleName = keyof typeof RoleType;
 
 export interface Role {
   id: number;
-  name: RoleName;
+  name: RoleName | string;
   description?: string;
 }
 

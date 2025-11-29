@@ -6,7 +6,7 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
 
 export const Login = () => {
-  const { signIn, isLoading } = useAuth();
+  const { isLoading, login } = useAuth();
 
   const methods = useForm({
     defaultValues: {
@@ -16,7 +16,7 @@ export const Login = () => {
   });
 
   const onSubmit = async (data: { email: string; password: string }) => {
-    await signIn(data.email, data.password);
+    const resp = await login(data.email, data.password);
   };
 
   return (
