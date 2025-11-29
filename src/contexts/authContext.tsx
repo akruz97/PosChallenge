@@ -49,7 +49,7 @@ export function AuthProvider(props: React.PropsWithChildren) {
               setUser(user);
               setToken(token);
               setIsLoading(false);
-              router.replace("/(main)/(tabs)/home");
+              router.replace("/(main)/(tabs)");
             }, 2000);
             return;
           }

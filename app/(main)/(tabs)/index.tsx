@@ -1,3 +1,5 @@
-export default function HomeScreen() {
-  return;
+import Home from "@/src/pages/Home";
+
+export default function Index() {
+  return <Home />;
 }
