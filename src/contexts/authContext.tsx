@@ -1,10 +1,11 @@
 import { router } from "expo-router";
 import React, { useContext } from "react";
+import { Alert } from "react-native";
 import { User } from "../interfaces";
 import { UsersContext } from "./usersContext";
 
 export const AuthContext = React.createContext<{
-  signIn: (user: User, token: string) => void;
+  signIn: (user: User | undefined, token: string | null) => void;
   signOut: () => void;
   token: string | null;
   user: User | null;
@@ -33,16 +34,24 @@ export function AuthProvider(props: React.PropsWithChildren) {
   return (
     <AuthContext.Provider
       value={{
-        signIn: async (user: User, token: string) => {
+        signIn: async (user: User | undefined, token: string | null) => {
           setIsLoading(true);
-          console.log("Login exitoso:", JSON.stringify(user));
+
+          if (token && user) {
+            setTimeout(() => {
+              setUser(user);
+              setToken(token);
+              setIsLoading(false);
+              router.replace("/(main)/(tabs)");
+            }, 2000);
+            return;
+          }
           setTimeout(() => {
-            setUser(user);
-            setToken("nuevo-token");
+            setUser(null);
+            setToken(null);
             setIsLoading(false);
-            router.replace("/(main)/(tabs)");
+            Alert.alert("Error", "Credenciales incorrectas");
           }, 2000);
-          return;
         },
         signOut: () => {
           setUser(null);

@@ -12,10 +12,10 @@ export function useAuth() {
       const dataLogin = users.find(
         (user) => user.email === email && user.password === password
       );
-      if (dataLogin) {
-        signIn(dataLogin, "token");
-        return true;
-      }
+      //   if (dataLogin) {
+      signIn(dataLogin, "token");
+      //     return true;
+      //   }
 
       return true;
     } catch (error) {
